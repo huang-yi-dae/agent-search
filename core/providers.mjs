@@ -7,8 +7,9 @@ import { readFile } from 'node:fs/promises';
 import { existsSync, mkdirSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const CORE_DIR = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const CORE_DIR = path.dirname(fileURLToPath(import.meta.url));
 const TOOL_DIR = path.join(CORE_DIR, '..'); // 项目根目录，与原 search-router.mjs 的 TOOL_DIR 一致
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36';
 const PROFILE_DIR = path.join(TOOL_DIR, '.chrome-profile');
@@ -127,7 +128,13 @@ export async function searchBochaEnvOnly(query, limit, freshness = 'noLimit') {
 }
 
 async function resolvePlaywright() {
-  const npxDir = 'D:\\npm-cache\\_npx';
+  // 优先 PLAYWRIGHT_CORE_PATH 显式指定；否则回退到本机 npm npx 缓存(保留原有行为)。
+  const explicit = process.env.PLAYWRIGHT_CORE_PATH;
+  if (explicit && existsSync(explicit)) {
+    const mod = await import('file:///' + explicit.replace(/\\/g, '/'));
+    return mod.default && mod.default.chromium ? mod.default : mod;
+  }
+  const npxDir = process.env.NPM_CACHE_NPX_DIR || 'D:\\npm-cache\\_npx';
   if (existsSync(npxDir)) {
     for (const d of await readdir(npxDir)) {
       const p = path.join(npxDir, d, 'node_modules', 'playwright-core', 'index.js');
@@ -137,7 +144,7 @@ async function resolvePlaywright() {
       }
     }
   }
-  throw new Error('playwright-core 未找到（应位于 D:\\npm-cache\\_npx\\*\\node_modules\\playwright-core）');
+  throw new Error('playwright-core 未找到：设 PLAYWRIGHT_CORE_PATH 指向 index.js，或确认位于 D:\\npm-cache\\_npx\\*\\node_modules\\playwright-core');
 }
 
 export async function browserSearch(query, limit, engine = 'auto') {
