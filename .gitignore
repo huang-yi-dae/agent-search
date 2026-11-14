@@ -1,0 +1,6 @@
+.bocha-key
+.chrome-profile/
+node_modules/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
