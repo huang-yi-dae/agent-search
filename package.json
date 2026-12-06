@@ -2,12 +2,31 @@
   "name": "agent-search",
   "version": "1.0.0",
   "private": true,
+  "description": "Search router for AI agents: zero-config local CLI plus a metered pay-per-call HTTP API (Alipay Machine Pay / HTTP 402)",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.5.0"
   },
+  "keywords": [
+    "search",
+    "agent",
+    "http-402",
+    "machine-pay",
+    "alipay"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/huang-yi-dae/agent-search.git"
+  },
+  "bugs": {
+    "url": "https://github.com/huang-yi-dae/agent-search/issues"
+  },
+  "homepage": "https://github.com/huang-yi-dae/agent-search#readme",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node server/index.mjs",
+    "cli": "node search-router.mjs"
   },
   "dependencies": {
     "alipay-sdk": "4.14.0"

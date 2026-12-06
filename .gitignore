@@ -1,6 +1,71 @@
+# ---- secrets & credentials (NEVER commit) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.keystore
+secrets.json
+
+# 博查 Web Search API key（CLI 本地兜底用；云端只认 BOCHA_API_KEY 环境变量）
 .bocha-key
-.chrome-profile/
+
+# ---- 支付宝凭据 ----
+alipay-app-private-key.pem
+alipay-public-key.pem
+
+# ---- 依赖 ----
 node_modules/
+.pnp
+.pnp.js
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/versions
+
+# ---- 构建产物 / 缓存 ----
+dist/
+build/
+out/
+.cache/
+coverage/
+*.tsbuildinfo
+.turbo/
+
+# ---- 日志 ----
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ---- 临时文件 ----
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---- SQLite 订单库 ----
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+*.db
+
+# ---- 浏览器自动化 profile（仅存设备 cookie）----
+.chrome-profile/
+playwright-report/
+test-results/
+
+# ---- 编辑器 ----
+.vscode/
+.idea/

@@ -128,14 +128,19 @@ export async function searchBochaEnvOnly(query, limit, freshness = 'noLimit') {
 }
 
 async function resolvePlaywright() {
-  // 优先 PLAYWRIGHT_CORE_PATH 显式指定；否则回退到本机 npm npx 缓存(保留原有行为)。
+  // 优先 PLAYWRIGHT_CORE_PATH 显式指定；否则按候选目录顺序回退（保留本机默认行为，同时兼容标准 npm 缓存目录）。
   const explicit = process.env.PLAYWRIGHT_CORE_PATH;
   if (explicit && existsSync(explicit)) {
     const mod = await import('file:///' + explicit.replace(/\\/g, '/'));
     return mod.default && mod.default.chromium ? mod.default : mod;
   }
-  const npxDir = process.env.NPM_CACHE_NPX_DIR || 'D:\\npm-cache\\_npx';
-  if (existsSync(npxDir)) {
+  const npxDirs = [
+    process.env.NPM_CACHE_NPX_DIR,
+    'D:\\npm-cache\\_npx',
+    path.join(process.env.USERPROFILE || process.env.HOME || '', '.npm', '_npx'),
+  ].filter(Boolean);
+  for (const npxDir of npxDirs) {
+    if (!existsSync(npxDir)) continue;
     for (const d of await readdir(npxDir)) {
       const p = path.join(npxDir, d, 'node_modules', 'playwright-core', 'index.js');
       if (existsSync(p)) {
@@ -144,7 +149,7 @@ async function resolvePlaywright() {
       }
     }
   }
-  throw new Error('playwright-core 未找到：设 PLAYWRIGHT_CORE_PATH 指向 index.js，或确认位于 D:\\npm-cache\\_npx\\*\\node_modules\\playwright-core');
+  throw new Error('playwright-core 未找到：设 PLAYWRIGHT_CORE_PATH 指向 index.js，或设 NPM_CACHE_NPX_DIR 指定 npx 缓存目录');
 }
 
 export async function browserSearch(query, limit, engine = 'auto') {

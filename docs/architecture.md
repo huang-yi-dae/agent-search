@@ -19,7 +19,10 @@ agent-search/
 │  └─ alipay/
 │     ├─ client.mjs          # 真实支付宝客户端（alipay-sdk 的 exec 通用调用）
 │     └─ fake.mjs            # 测试替身，无真实网络请求
-└─ test/                     # node --test，42 项
+├─ test/                     # node --test，42 项
+├─ test-helpers/
+│  └─ claim-worker.mjs       # 并发抢占测试用的 worker 线程
+└─ docs/                     # 架构 / 接入 / 运维文档与设计规格
 ```
 
 `core/search.mjs` 是 CLI 和云端共享的唯一检索逻辑，两边只是注入了不同的 `deps`：CLI 默认用真实 provider（含浏览器兜底），云端（`server/index.mjs` 的 `buildCloudSearch`）不提供 `browser`，调用会直接抛错，交给 `app.mjs` 的检索失败分支处理。

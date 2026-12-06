@@ -26,6 +26,8 @@ node server/index.mjs                     # 启动云端服务，缺环境变量
 
 `ALIPAY_APP_ID`、`ALIPAY_APP_PRIVATE_KEY`、`ALIPAY_PUBLIC_KEY`、`ALIPAY_GATEWAY`、`ALIPAY_SERVICE_ID`、`BOCHA_API_KEY`、`PRICE_GENERAL`、`PRICE_CN_TECH`、`PRICE_EN_TECH`、`PORT`、`DB_PATH`。全部必填，见 `server/env.mjs`。
 
+CLI 浏览器层有两个**可选**覆盖（非必填，`core/providers.mjs` 的 `resolvePlaywright` 读取）：`PLAYWRIGHT_CORE_PATH` 直接指向 playwright-core 的 `index.js`；`NPM_CACHE_NPX_DIR` 指定 npx 缓存目录。改这段保持"环境变量优先、默认兜底"，别又把路径写死。
+
 ## 深入文档
 
 | 要做什么 | 看哪份 |

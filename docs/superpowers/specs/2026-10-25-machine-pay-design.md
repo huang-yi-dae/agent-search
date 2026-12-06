@@ -130,7 +130,7 @@ SQLite 表 `orders`：
 `ALIPAY_APP_ID`、`ALIPAY_APP_PRIVATE_KEY`（或 `_PATH`）、`ALIPAY_PUBLIC_KEY`、`ALIPAY_GATEWAY`、`ALIPAY_SERVICE_ID`、`BOCHA_API_KEY`、`PRICE_*`、`PORT`、`DB_PATH`。
 
 - 启动时逐项校验，只报告 `CONFIGURED` 或 `MISSING`，绝不回显取值。
-- 现有 `.bocha-key` 里的 key 在 README 里写明曾明文出现在聊天记录中。**上线前必须先在博查控制台轮换**，新 key 只放服务器环境变量。云端代码路径不读取 `.bocha-key`。
+- 本地开发用的 `.bocha-key` 文件（已被 .gitignore 忽略，不进仓库）。**上线前必须在博查控制台轮换一次 key**，新 key 只放服务器环境变量。云端代码路径不读取 `.bocha-key`。
 
 ## 11. 安全与滥用
 
