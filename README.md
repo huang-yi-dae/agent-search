@@ -126,7 +126,7 @@ node server/index.mjs
 
 | 变量名 | 必填 | 用途 | 示例占位值 |
 |---|---|---|---|
-| `ALIPAY_APP_ID` | 是 | 支付宝开放平台应用 ID | `2021000000000000` |
+| `ALIPAY_APP_ID` | 是 | 支付宝开放平台应用 ID | `your-alipay-app-id` |
 | `ALIPAY_APP_PRIVATE_KEY` | 是 | 应用私钥（PEM 全文） | `-----BEGIN RSA PRIVATE KEY-----\nMIIBOgIBAAJBAK...\n-----END RSA PRIVATE KEY-----` |
 | `ALIPAY_PUBLIC_KEY` | 是 | 支付宝公钥（PEM 全文） | `-----BEGIN PUBLIC KEY-----\nMFwwDQYJKoZIhvcNAQEBBQADSwAw...\n-----END PUBLIC KEY-----` |
 | `ALIPAY_GATEWAY` | 是 | 支付宝网关地址（沙箱 / 生产） | `https://openapi-sandbox.dl.alipaydev.com/gateway.do` |
